@@ -6,6 +6,14 @@ This repository is your starting point for the Malted AI technical interview. Be
 
 When the interview starts, your interviewer will send you an `interview.patch` file. Drop it in the root of this repository and run `bash apply_patch.sh` — this will reset the repo to a clean state and apply the task. After that, re-run the setup steps from the [Setup](#setup) section below (rebuild, re-seed, and bring Docker Compose back up). Your interviewer will walk you through this step at the time.
 
+> **Windows users:** run `bash apply_patch.sh` from **Git Bash** (included with Git for Windows) rather than Command Prompt or PowerShell.
+
+## A Few Notes
+
+- **No AI tools** — please disable AI-powered code completion (e.g. GitHub Copilot, Tabnine, Cursor, etc.) for the duration of the interview.
+- **Search is fine** — Google and any other reference material (docs, Stack Overflow, etc.) are all encouraged.
+- **We're here to help** — if you get stuck or have questions at any point, just ask your interviewer.
+
 ## Stack
 
 | Layer    | Tech                                          |
@@ -20,6 +28,15 @@ When the interview starts, your interviewer will send you an `interview.patch` f
 - Docker and Docker Compose
 - Python 3.11+ and uv (for local development)
 - Node.js 22+ and npm (for local development)
+
+You can verify that `bash` and `git` are available by running:
+
+```bash
+bash --version
+git --version
+```
+
+Both should print version info without errors. If either fails on Windows, make sure you're running from **Git Bash**.
 
 ## Setup
 
