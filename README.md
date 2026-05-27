@@ -70,6 +70,32 @@ docker compose down -v
 | `GET` | `/api/health` | Health check |
 | `GET` | `/api/status` | DB connectivity and seeded record count |
 
+## Viewing the database
+
+The SQLite database file lives at `backend/db.sqlite3` and is created after you run `seed.py`.
+
+**Option 1 — Online viewer**
+
+Open [https://inloop.github.io/sqlite-viewer/](https://inloop.github.io/sqlite-viewer/) and drag-and-drop `backend/db.sqlite3` onto the page.
+
+**Option 2 — sqlite3 CLI**
+
+Install `sqlite3` if not already available then open the database:
+
+```bash
+sqlite3 backend/db.sqlite3
+```
+
+Useful commands inside the prompt:
+
+```
+.tables          -- list all tables
+.schema records  -- show the schema for a specific table
+SELECT * FROM records; 
+.quit
+```
+
+
 ## Running tests
 
 ```bash
