@@ -1,0 +1,111 @@
+name: SBOM
+
+# Regenerates sbom/*.cdx.json (SBOMs + CBOM) on Linux. On main and on the
+# weekly schedule, drift is proposed as a pull request; on pull requests that
+# touch dependencies, drift is reported as a warning.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - client/package.json
+      - client/package-lock.json
+      - client/Dockerfile
+      - backend/pyproject.toml
+      - backend/uv.lock
+      - backend/Dockerfile
+      - cbom/**
+      - scripts/sbom.sh
+      - .github/workflows/sbom.yml
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    name: Generate SBOMs and CBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.drift.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: client/.nvmrc
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: cbom
+      - name: Generate
+        env:
+          SBOM_PLATFORM: linux/amd64
+        run: scripts/sbom.sh
+      - name: Validate against the CycloneDX schema
+        run: |
+          for f in sbom/*.cdx.json; do
+            echo "::group::$f"
+            docker run --rm -v "$PWD/sbom:/data" \
+              cyclonedx/cyclonedx-cli:0.33.1@sha256:252c2e26f468c25fea1e63ecde1bc3198ad6e9dbb57f5ed3236bddcb2281b3a7 \
+              validate --input-file "/data/$(basename "$f")" --fail-on-errors
+            echo "::endgroup::"
+          done
+      - name: Detect drift
+        id: drift
+        run: |
+          if [[ -n "$(git status --porcelain -- sbom)" ]]; then
+            git status --short -- sbom
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+              echo "::warning::sbom/ is out of date for this change. It will be refreshed automatically after merge, or run scripts/sbom.sh."
+            fi
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom/*.cdx.json
+
+  propose:
+    name: Open PR with refreshed SBOMs
+    needs: generate
+    if: github.event_name != 'pull_request' && needs.generate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom
+          path: sbom
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: automation/sbom-refresh
+          delete-branch: true
+          add-paths: sbom/*.cdx.json
+          commit-message: "chore(sbom): refresh SBOMs and CBOM"
+          title: "chore(sbom): refresh SBOMs and CBOM"
+          body: |
+            Automated refresh of `sbom/` by the **SBOM** workflow (`scripts/sbom.sh`).
+
+            Review the diff for unexpected new packages or cryptography before merging.
+          labels: dependencies, sbom

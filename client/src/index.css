@@ -1,5 +1,5 @@
 :root {
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
 
   --text-xs: 0.6875rem;
   --text-sm: 0.8125rem;
@@ -169,4 +169,25 @@ body {
 .error {
   color: #c0392b;
   font-size: var(--text-sm);
+}
+
+.recheck-button {
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.recheck-button:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.recheck-button:disabled {
+  color: var(--muted);
+  cursor: default;
 }

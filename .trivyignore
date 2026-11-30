@@ -1,0 +1,7 @@
+# Accepted Trivy findings. Every entry needs a justification.
+
+# DS-0002 (Dockerfile runs as root): these images are local development
+# containers that bind-mount the candidate's checkout. A fixed non-root UID
+# cannot write db.sqlite3 / the Vite cache on Linux hosts whose UID differs,
+# which would break the interview setup. They are never deployed.
+DS-0002

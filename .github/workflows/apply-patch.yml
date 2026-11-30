@@ -1,0 +1,72 @@
+name: Apply patch
+
+# Exercises apply_patch.sh the way a candidate runs it during the interview:
+# on every OS (Windows via Git Bash, with core.autocrlf), with no git identity
+# configured, and with a patch that adds new Python and npm dependencies.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  script:
+    name: apply_patch.sh (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: client/.nvmrc
+      - name: Show line-ending config
+        run: git config --show-origin --get core.autocrlf || echo "core.autocrlf unset"
+      - run: .github/scripts/test-apply-patch.sh
+
+  patched-stack:
+    name: Patched stack picks up new dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: client/.nvmrc
+      - name: Start stack, then apply a dependency-adding patch
+        id: patch
+        env:
+          PRE_PATCH_STACK: "1"
+        run: |
+          set -o pipefail
+          clone=$(.github/scripts/test-apply-patch.sh | tail -n 1)
+          echo "clone=$clone" >> "$GITHUB_OUTPUT"
+      - name: Rebuild and verify the new dependencies are importable
+        env:
+          CLONE: ${{ steps.patch.outputs.clone }}
+          SMOKE_EXTRA: >-
+            docker compose exec -T backend python -c 'import slugify' &&
+            docker compose exec -T frontend node -e "require.resolve('left-pad')"
+        run: .github/scripts/compose-smoke.sh "$CLONE"

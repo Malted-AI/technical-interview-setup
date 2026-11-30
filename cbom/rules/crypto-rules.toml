@@ -1,0 +1,335 @@
+# Detection rules for the CBOM scanner.
+#
+# Each rule is a regular expression (Rust `regex` syntax) applied to whole
+# files of the listed languages. Named capture groups feed the classifier:
+#   alg   - algorithm as written in code (normalised by src/algorithms.rs)
+#   bits  - key size, e.g. RSA modulus length
+#   mode  - block-cipher mode
+#   ver   - protocol version
+#   fn    - WebCrypto operation (digest/encrypt/sign/...)
+#
+# kind      = "algorithm" | "protocol"
+# algorithm = fixed algorithm when there is no `alg` capture
+# prefix    = prepended to the captured `alg` (e.g. "HMAC-")
+# functions = CycloneDX cryptoFunctions recorded for the occurrence
+# languages = any of "python", "js", "config"
+
+# ---------------------------------------------------------------- Python ---
+
+[[rule]]
+id = "py-hashlib"
+description = "hashlib constructor"
+languages = ["python"]
+kind = "algorithm"
+pattern = '\bhashlib\.(?P<alg>md5|sha1|sha224|sha256|sha384|sha512|sha512_224|sha512_256|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s|shake_128|shake_256)\s*\('
+functions = ["digest"]
+
+[[rule]]
+id = "py-hashlib-new"
+description = "hashlib.new with a literal algorithm name"
+languages = ["python"]
+kind = "algorithm"
+pattern = '''\bhashlib\.new\(\s*['"](?P<alg>[A-Za-z0-9_-]+)['"]'''
+functions = ["digest"]
+
+[[rule]]
+id = "py-hashlib-pbkdf2"
+description = "hashlib.pbkdf2_hmac"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "PBKDF2"
+pattern = '\bhashlib\.pbkdf2_hmac\s*\('
+functions = ["keyderive"]
+
+[[rule]]
+id = "py-hashlib-scrypt"
+description = "hashlib.scrypt"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "scrypt"
+pattern = '\bhashlib\.scrypt\s*\('
+functions = ["keyderive"]
+
+[[rule]]
+id = "py-hmac"
+description = "hmac.new / hmac.digest with a known digest"
+languages = ["python"]
+kind = "algorithm"
+prefix = "HMAC-"
+pattern = '''\bhmac\.(?:new|digest)\s*\([^)]*?(?:hashlib\.|['"])(?P<alg>md5|sha1|sha224|sha256|sha384|sha512|sha3_256|sha3_512)\b'''
+functions = ["tag"]
+
+[[rule]]
+id = "py-csprng"
+description = "Cryptographically secure randomness"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "CSPRNG"
+pattern = '\b(?:secrets\.(?:token_bytes|token_hex|token_urlsafe|randbits|randbelow|choice|SystemRandom)|os\.urandom|random\.SystemRandom)\s*\('
+functions = ["generate"]
+
+[[rule]]
+id = "py-ssl-context"
+description = "ssl module TLS context"
+languages = ["python"]
+kind = "protocol"
+pattern = '\bssl\.(?:create_default_context|SSLContext|wrap_socket)\s*\('
+
+[[rule]]
+id = "py-ssl-version"
+description = "Explicit TLS/SSL protocol version"
+languages = ["python"]
+kind = "protocol"
+pattern = '\bssl\.(?:PROTOCOL_|TLSVersion\.)(?P<ver>SSLv2|SSLv3|TLSv1_3|TLSv1_2|TLSv1_1|TLSv1)\b'
+
+[[rule]]
+id = "py-cryptography-cipher"
+description = "cryptography hazmat cipher algorithm"
+languages = ["python"]
+kind = "algorithm"
+pattern = '\balgorithms\.(?P<alg>AES|AES128|AES256|TripleDES|ARC4|ChaCha20|Blowfish|CAST5|IDEA|SEED|Camellia|SM4)\s*\('
+functions = ["encrypt", "decrypt"]
+
+[[rule]]
+id = "py-cryptography-mode"
+description = "cryptography hazmat block-cipher mode"
+languages = ["python"]
+kind = "algorithm"
+prefix = "mode:"
+pattern = '\bmodes\.(?P<alg>ECB|CBC|CTR|GCM|CFB|CFB8|OFB|XTS)\s*\('
+functions = ["encrypt", "decrypt"]
+
+[[rule]]
+id = "py-cryptography-aead"
+description = "cryptography AEAD primitives"
+languages = ["python"]
+kind = "algorithm"
+pattern = '\b(?P<alg>AESGCM|AESCCM|AESOCB3|AESSIV|AESGCMSIV|ChaCha20Poly1305)\s*\('
+functions = ["encrypt", "decrypt"]
+
+[[rule]]
+id = "py-cryptography-hash"
+description = "cryptography hazmat hash"
+languages = ["python"]
+kind = "algorithm"
+pattern = '\bhashes\.(?P<alg>MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA512_224|SHA512_256|SHA3_256|SHA3_384|SHA3_512|BLAKE2b|BLAKE2s|SM3)\s*\('
+functions = ["digest"]
+
+[[rule]]
+id = "py-cryptography-rsa"
+description = "RSA key generation with explicit key size"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "RSA"
+pattern = '\brsa\.generate_private_key\s*\([^)]*?key_size\s*=\s*(?P<bits>\d+)'
+functions = ["keygen"]
+
+[[rule]]
+id = "py-cryptography-dsa"
+description = "DSA key generation"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "DSA"
+pattern = '\bdsa\.generate_private_key\s*\([^)]*?key_size\s*=\s*(?P<bits>\d+)'
+functions = ["keygen"]
+
+[[rule]]
+id = "py-cryptography-ec"
+description = "Elliptic curve selection"
+languages = ["python"]
+kind = "algorithm"
+pattern = '\bec\.(?P<alg>SECP256R1|SECP384R1|SECP521R1|SECP256K1|SECP224R1)\s*\('
+functions = ["keygen"]
+
+[[rule]]
+id = "py-cryptography-edwards"
+description = "Ed25519/Ed448/X25519/X448 keys"
+languages = ["python"]
+kind = "algorithm"
+pattern = '\b(?P<alg>Ed25519|Ed448|X25519|X448)PrivateKey\.generate\s*\('
+functions = ["keygen"]
+
+[[rule]]
+id = "py-fernet"
+description = "Fernet symmetric tokens"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "Fernet"
+pattern = '\bFernet\s*\('
+functions = ["encrypt", "decrypt"]
+
+[[rule]]
+id = "py-pycryptodome-cipher"
+description = "PyCryptodome cipher"
+languages = ["python"]
+kind = "algorithm"
+pattern = '\b(?P<alg>AES|DES3|DES|ARC4|ARC2|Blowfish|CAST|ChaCha20_Poly1305|ChaCha20|Salsa20)\.new\s*\('
+functions = ["encrypt", "decrypt"]
+
+[[rule]]
+id = "py-pycryptodome-mode"
+description = "PyCryptodome block-cipher mode"
+languages = ["python"]
+kind = "algorithm"
+prefix = "mode:"
+pattern = '\b(?:AES|DES3|DES|Blowfish|CAST|ARC2)\.MODE_(?P<alg>ECB|CBC|CTR|GCM|CFB|OFB|EAX|CCM|SIV|OCB)\b'
+functions = ["encrypt", "decrypt"]
+
+[[rule]]
+id = "py-bcrypt"
+description = "bcrypt password hashing"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "bcrypt"
+pattern = '\bbcrypt\.(?:hashpw|gensalt|kdf)\s*\('
+functions = ["keyderive"]
+
+[[rule]]
+id = "py-argon2"
+description = "argon2-cffi PasswordHasher (Argon2id)"
+languages = ["python"]
+kind = "algorithm"
+algorithm = "argon2id"
+pattern = '\bPasswordHasher\s*\('
+functions = ["keyderive"]
+
+# ------------------------------------------------------ JavaScript / TS ---
+
+[[rule]]
+id = "js-create-hash"
+description = "node:crypto createHash"
+languages = ["js"]
+kind = "algorithm"
+pattern = '''\bcreateHash\s*\(\s*['"`](?P<alg>[A-Za-z0-9_-]+)['"`]'''
+functions = ["digest"]
+
+[[rule]]
+id = "js-create-hmac"
+description = "node:crypto createHmac"
+languages = ["js"]
+kind = "algorithm"
+prefix = "HMAC-"
+pattern = '''\bcreateHmac\s*\(\s*['"`](?P<alg>[A-Za-z0-9_-]+)['"`]'''
+functions = ["tag"]
+
+[[rule]]
+id = "js-cipher"
+description = "node:crypto createCipheriv/createDecipheriv"
+languages = ["js"]
+kind = "algorithm"
+pattern = '''\bcreate(?:Cipheriv|Decipheriv|Cipher|Decipher)\s*\(\s*['"`](?P<alg>[A-Za-z0-9_-]+)['"`]'''
+functions = ["encrypt", "decrypt"]
+
+[[rule]]
+id = "js-keypair"
+description = "node:crypto generateKeyPair"
+languages = ["js"]
+kind = "algorithm"
+pattern = '''\bgenerateKeyPair(?:Sync)?\s*\(\s*['"`](?P<alg>rsa|rsa-pss|dsa|ec|ed25519|ed448|x25519|x448|dh)['"`](?:[^)]*?modulusLength\s*:\s*(?P<bits>\d+))?'''
+functions = ["keygen"]
+
+[[rule]]
+id = "js-webcrypto"
+description = "WebCrypto SubtleCrypto operation"
+languages = ["js"]
+kind = "algorithm"
+pattern = '''\bsubtle\.(?P<fn>digest|encrypt|decrypt|sign|verify|generateKey|deriveKey|deriveBits)\s*\(\s*(?:\{\s*name\s*:\s*)?['"`](?P<alg>[A-Za-z0-9_-]+)['"`]'''
+
+[[rule]]
+id = "js-csprng"
+description = "Cryptographically secure randomness"
+languages = ["js"]
+kind = "algorithm"
+algorithm = "CSPRNG"
+pattern = '\b(?:randomBytes|randomUUID|getRandomValues|randomInt|randomFillSync|randomFill)\s*\('
+functions = ["generate"]
+
+[[rule]]
+id = "js-pbkdf2"
+description = "node:crypto pbkdf2"
+languages = ["js"]
+kind = "algorithm"
+algorithm = "PBKDF2"
+pattern = '\bpbkdf2(?:Sync)?\s*\('
+functions = ["keyderive"]
+
+[[rule]]
+id = "js-scrypt"
+description = "node:crypto scrypt"
+languages = ["js"]
+kind = "algorithm"
+algorithm = "scrypt"
+pattern = '\bscrypt(?:Sync)?\s*\('
+functions = ["keyderive"]
+
+[[rule]]
+id = "js-hkdf"
+description = "node:crypto hkdf"
+languages = ["js"]
+kind = "algorithm"
+algorithm = "HKDF"
+pattern = '\bhkdf(?:Sync)?\s*\('
+functions = ["keyderive"]
+
+[[rule]]
+id = "js-tls"
+description = "node TLS server/client"
+languages = ["js"]
+kind = "protocol"
+pattern = '\b(?:tls\.connect|tls\.createServer|tls\.createSecureContext|https\.createServer)\s*\('
+
+[[rule]]
+id = "js-tls-version"
+description = "Explicit TLS min/max version"
+languages = ["js"]
+kind = "protocol"
+pattern = '''\b(?:minVersion|maxVersion)\s*:\s*['"`](?P<ver>TLSv1(?:\.[0-3])?|SSLv3)['"`]'''
+
+[[rule]]
+id = "js-tls-secure-protocol"
+description = "Legacy secureProtocol option"
+languages = ["js"]
+kind = "protocol"
+pattern = '''\bsecureProtocol\s*:\s*['"`](?P<ver>SSLv2|SSLv3|TLSv1_2|TLSv1_1|TLSv1)_(?:client_|server_)?method['"`]'''
+
+[[rule]]
+id = "js-bcrypt"
+description = "bcrypt / bcryptjs"
+languages = ["js"]
+kind = "algorithm"
+algorithm = "bcrypt"
+pattern = '\bbcrypt(?:js)?\.(?:hash|hashSync|genSalt|genSaltSync)\s*\('
+functions = ["keyderive"]
+
+[[rule]]
+id = "js-cryptojs"
+description = "crypto-js primitives"
+languages = ["js"]
+kind = "algorithm"
+pattern = '\bCryptoJS\.(?P<alg>MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA3|RIPEMD160|AES|DES|TripleDES|Rabbit|RC4|HmacMD5|HmacSHA1|HmacSHA256|HmacSHA512|PBKDF2)\b'
+
+# ---------------------------------------------------------------- Shared ---
+
+[[rule]]
+id = "jwt-algorithm"
+description = "JWT signing algorithm (PyJWT, jsonwebtoken, jose)"
+languages = ["python", "js"]
+kind = "algorithm"
+pattern = '''\balgorithms?\s*[:=]\s*\[?\s*['"`](?P<alg>(?:HS|RS|ES|PS)(?:256|384|512)|EdDSA|none)['"`]'''
+functions = ["sign", "verify"]
+
+# ---------------------------------------------------- Config / infra files ---
+
+[[rule]]
+id = "cfg-https"
+description = "HTTPS endpoint (TLS in transit)"
+languages = ["config"]
+kind = "protocol"
+pattern = '\bhttps://[A-Za-z0-9][A-Za-z0-9.-]*'
+
+[[rule]]
+id = "cfg-tls-files"
+description = "TLS certificate/key configuration"
+languages = ["config", "python"]
+kind = "protocol"
+pattern = '(?i)(?:--)?\b(?:ssl[_-]?certfile|ssl[_-]?keyfile|ssl[_-]?certificate(?:[_-]key)?|tls[_-]?cert(?:ificate)?|tls[_-]?key)\b'

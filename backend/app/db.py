@@ -2,9 +2,9 @@ import os
 import sqlite3
 from pathlib import Path
 
-DATABASE_PATH = os.getenv(
-    "DATABASE_PATH", str(Path(__file__).parent.parent / "db.sqlite3")
-)
+DATABASE_PATH = os.getenv("DATABASE_PATH", str(Path(__file__).parent.parent / "db.sqlite3"))
+
+EXPECTED_RECORD_COUNT = 500
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS records (
@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS records (
 
 
 def get_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(DATABASE_PATH)
+    # Read at call time so tests and scripts can point DATABASE_PATH elsewhere.
+    conn = sqlite3.connect(os.getenv("DATABASE_PATH", DATABASE_PATH))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

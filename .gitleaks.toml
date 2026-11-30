@@ -1,0 +1,13 @@
+# gitleaks configuration: default rules, minus generated inventories and
+# lockfiles whose integrity hashes look like high-entropy secrets.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated SBOM/CBOM documents and dependency lockfiles"
+paths = [
+  '''^sbom/.*\.cdx\.json$''',
+  '''(^|/)package-lock\.json$''',
+  '''(^|/)uv\.lock$''',
+  '''(^|/)Cargo\.lock$''',
+]

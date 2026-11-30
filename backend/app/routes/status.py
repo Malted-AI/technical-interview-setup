@@ -1,16 +1,18 @@
+import logging
 import sqlite3
+from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
-from ..db import get_db
+from ..db import EXPECTED_RECORD_COUNT, get_db
 
-EXPECTED_RECORD_COUNT = 500
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
 
 @router.get("/status")
-def status(db: sqlite3.Connection = Depends(get_db)):
+def status(db: Annotated[sqlite3.Connection, Depends(get_db)]):
     try:
         count = db.execute("SELECT COUNT(*) FROM records").fetchone()[0]
         return {
@@ -19,7 +21,8 @@ def status(db: sqlite3.Connection = Depends(get_db)):
             "expected_count": EXPECTED_RECORD_COUNT,
             "seeded": count == EXPECTED_RECORD_COUNT,
         }
-    except Exception:
+    except sqlite3.Error:
+        logger.exception("Status check failed to query the database")
         return {
             "db": "error",
             "record_count": 0,
