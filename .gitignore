@@ -768,4 +768,8 @@ FodyWeavers.xsd
 .impeccable.md
 docs/*
 interview.patch
-backend-sbom.json
+.ignore.txt
+
+# CBOM tool build output and ad-hoc scans (CI-generated sbom/*.cdx.json are committed)
+cbom/target/
+cbom/*.cdx.json
