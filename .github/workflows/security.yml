@@ -26,7 +26,8 @@ env:
 jobs:
   dependency-review:
     name: Dependency review
-    if: github.event_name == 'pull_request'
+    # Forks have the dependency graph disabled, so the API returns 403 there.
+    if: github.event_name == 'pull_request' && !github.event.repository.fork
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

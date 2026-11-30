@@ -3,6 +3,10 @@
 # Usage: compose-smoke.sh [repo-dir]
 set -euo pipefail
 
+if [[ $# -gt 0 && -z "$1" ]]; then
+  echo "compose-smoke.sh: empty directory argument" >&2
+  exit 2
+fi
 cd "${1:-$(dirname "$0")/../..}"
 
 cleanup() {

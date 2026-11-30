@@ -60,6 +60,7 @@ jobs:
         env:
           PRE_PATCH_STACK: "1"
         run: |
+          set -o pipefail
           clone=$(.github/scripts/test-apply-patch.sh | tail -n 1)
           echo "clone=$clone" >> "$GITHUB_OUTPUT"
       - name: Rebuild and verify the new dependencies are importable

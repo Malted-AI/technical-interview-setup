@@ -42,7 +42,9 @@ git checkout -q -- .
 
 # Things apply_patch.sh must clean up.
 echo "scratch" > stray-notes.txt
-touch backend/db.sqlite3
+# With PRE_PATCH_STACK=1 the (root) container already created the database;
+# on Linux it is root-owned, which apply_patch.sh must still be able to delete.
+[[ -e backend/db.sqlite3 ]] || touch backend/db.sqlite3
 
 log "Running apply_patch.sh without a git identity"
 # Empty global config = a machine where user.name/email were never set. The
