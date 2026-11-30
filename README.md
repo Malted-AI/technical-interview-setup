@@ -128,3 +128,22 @@ cd client
 npm install
 npm run dev
 ```
+
+## For maintainers: supply-chain inventory
+
+The `sbom/` directory holds CycloneDX inventories. CI regenerates them on every push to `main`. If they drift, it opens a pull request.
+
+| File | Contents |
+| --- | --- |
+| `client.cdx.json` | npm dependencies from `package-lock.json`, with integrity hashes and licences |
+| `backend.cdx.json` | Python runtime dependencies, with licences, the dependency graph, and `uv.lock` hashes |
+| `*-image.cdx.json` | OS and language packages in the `linux/amd64` Docker images (syft) |
+| `cbom.cdx.json` | Cryptography Bill of Materials from the Rust tool in [`cbom/`](cbom/README.md) |
+
+To regenerate locally (needs Docker, npm, uv, jq and cargo):
+
+```bash
+scripts/sbom.sh                 # or SKIP_IMAGES=1 scripts/sbom.sh
+```
+
+Security checks run in `.github/workflows/security.yml`.
