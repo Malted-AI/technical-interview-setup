@@ -9,6 +9,6 @@ async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export function getStatus() {
-  return apiFetch<StatusResponse>('/status')
+export function getStatus(signal?: AbortSignal) {
+  return apiFetch<StatusResponse>('/status', { signal })
 }
