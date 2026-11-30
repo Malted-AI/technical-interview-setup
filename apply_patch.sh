@@ -38,7 +38,7 @@ rm -f "$PATCH_FILE"
 
 # Drop containers and anonymous volumes so dependencies added by the patch
 # are not shadowed by a stale node_modules volume.
-if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+if docker compose version >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   echo "Stopping containers and removing cached volumes..."
   docker compose down -v --remove-orphans || true
 fi
