@@ -1,6 +1,11 @@
 FROM python:3.12-slim
 WORKDIR /app
 
+# Apply Debian security updates the base image has not picked up yet.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /usr/local/bin/uv
 
 # Keep the virtualenv outside /app: docker-compose bind-mounts ./backend over
