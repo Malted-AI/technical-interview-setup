@@ -15,22 +15,22 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "dependency websockets@16.0; rule py-csprng",
-            "line": 321,
+            "additionalContext": "dependency websockets@17.4; rule py-csprng",
+            "line": 381,
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/frames.py"
           },
           {
-            "additionalContext": "dependency websockets@16.0; rule py-csprng",
-            "line": 22,
+            "additionalContext": "dependency websockets@17.4; rule py-csprng",
+            "line": 23,
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/utils.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-csprng",
+            "additionalContext": "dependency httpx@0.29.0; rule py-csprng",
             "line": 236,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_multipart.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-csprng",
+            "additionalContext": "dependency httpx@0.29.0; rule py-csprng",
             "line": 307,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_auth.py"
           },
@@ -217,8 +217,8 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "dependency starlette@1.0.0; rule py-hashlib",
-            "line": 335,
+            "additionalContext": "dependency starlette@1.10.0; rule py-hashlib",
+            "line": 340,
             "location": "backend/.venv/lib/python3.12/site-packages/starlette/responses.py"
           }
         ]
@@ -267,12 +267,12 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "dependency websockets@16.0; rule py-hashlib",
-            "line": 34,
+            "additionalContext": "dependency websockets@17.4; rule py-hashlib",
+            "line": 35,
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/utils.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-hashlib",
+            "additionalContext": "dependency httpx@0.29.0; rule py-hashlib",
             "line": 309,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_auth.py"
           },
@@ -318,6 +318,49 @@
       "type": "cryptographic-asset"
     },
     {
+      "bom-ref": "crypto/algorithm/sha-256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "additionalContext": "dependency pytest@9.2.0; rule py-hashlib",
+            "line": 1064,
+            "location": "backend/.venv/lib/python3.12/site-packages/_pytest/python.py"
+          }
+        ]
+      },
+      "name": "SHA-256",
+      "properties": [
+        {
+          "name": "cbom:occurrences",
+          "value": "1"
+        },
+        {
+          "name": "cbom:first-party-occurrences",
+          "value": "0"
+        },
+        {
+          "name": "cbom:dependency-occurrences",
+          "value": "1"
+        },
+        {
+          "name": "cbom:detected-by",
+          "value": "py-hashlib"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
       "bom-ref": "crypto/certificate/backend-venv-lib-python3-12-site-packages-certifi-cacert-pem",
       "cryptoProperties": {
         "assetType": "certificate",
@@ -328,7 +371,7 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "dependency certifi@2026.4.22; rule file-material",
+            "additionalContext": "dependency certifi@2026.11.20; rule file-material",
             "location": "backend/.venv/lib/python3.12/site-packages/certifi/cacert.pem"
           }
         ]
@@ -353,7 +396,7 @@
         },
         {
           "name": "cbom:certificate-count",
-          "value": "120"
+          "value": "113"
         }
       ],
       "type": "cryptographic-asset"
@@ -389,108 +432,108 @@
             "location": "backend/.venv/lib/python3.12/site-packages/httpcore/_ssl.py"
           },
           {
-            "additionalContext": "dependency websockets@16.0; rule py-ssl-context",
-            "line": 514,
+            "additionalContext": "dependency websockets@17.4; rule py-ssl-context",
+            "line": 674,
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/sync/server.py"
           },
           {
-            "additionalContext": "dependency websockets@16.0; rule py-ssl-context",
-            "line": 347,
+            "additionalContext": "dependency websockets@17.4; rule py-ssl-context",
+            "line": 367,
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/sync/client.py"
           },
           {
-            "additionalContext": "dependency websockets@16.0; rule py-ssl-context",
-            "line": 537,
+            "additionalContext": "dependency websockets@17.4; rule py-ssl-context",
+            "line": 1019,
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/sync/client.py"
           },
           {
-            "additionalContext": "dependency anyio@4.13.0; rule py-ssl-context",
-            "line": 135,
+            "additionalContext": "dependency anyio@4.16.0; rule py-ssl-context",
+            "line": 136,
             "location": "backend/.venv/lib/python3.12/site-packages/anyio/streams/tls.py"
           },
           {
-            "additionalContext": "dependency anyio@4.13.0; rule py-ssl-context",
-            "line": 398,
+            "additionalContext": "dependency anyio@4.16.0; rule py-ssl-context",
+            "line": 427,
             "location": "backend/.venv/lib/python3.12/site-packages/anyio/streams/tls.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 35,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 37,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 40,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 42,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 48,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 49,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 53,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency httpx@0.28.1; rule py-ssl-context",
+            "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
             "line": 54,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency uvloop@0.22.1; rule py-ssl-context",
+            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
             "line": 273,
             "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
           },
           {
-            "additionalContext": "dependency uvloop@0.22.1; rule py-ssl-context",
+            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
             "line": 275,
             "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
           },
           {
-            "additionalContext": "dependency uvloop@0.22.1; rule py-ssl-context",
+            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
             "line": 277,
             "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
           },
           {
-            "additionalContext": "dependency uvloop@0.22.1; rule py-ssl-context",
+            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
             "line": 283,
             "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
           },
           {
-            "additionalContext": "dependency uvicorn@0.46.0; rule py-ssl-context",
-            "line": 114,
+            "additionalContext": "dependency uvicorn@0.55.0; rule py-ssl-context",
+            "line": 129,
             "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
           },
           {
-            "additionalContext": "dependency uvicorn@0.46.0; rule cfg-tls-files",
-            "line": 221,
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 238,
             "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
           },
           {
-            "additionalContext": "dependency uvicorn@0.46.0; rule cfg-tls-files",
-            "line": 222,
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 239,
             "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
           },
           {
-            "additionalContext": "dependency uvicorn@0.46.0; rule cfg-tls-files",
-            "line": 268,
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 287,
             "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
           }
         ]
@@ -499,7 +542,7 @@
       "properties": [
         {
           "name": "cbom:occurrences",
-          "value": "50"
+          "value": "56"
         },
         {
           "name": "cbom:first-party-occurrences",
@@ -507,7 +550,7 @@
         },
         {
           "name": "cbom:dependency-occurrences",
-          "value": "47"
+          "value": "53"
         },
         {
           "name": "cbom:detected-by",
@@ -963,7 +1006,7 @@
       "version": "8.4.0"
     },
     {
-      "bom-ref": "pkg:pypi/anyio@4.13.0",
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
       "name": "anyio",
       "properties": [
         {
@@ -975,12 +1018,12 @@
           "value": "deep-scan"
         }
       ],
-      "purl": "pkg:pypi/anyio@4.13.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
       "type": "library",
-      "version": "4.13.0"
+      "version": "4.16.0"
     },
     {
-      "bom-ref": "pkg:pypi/certifi@2026.4.22",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
       "description": "Mozilla CA bundle",
       "name": "certifi",
       "properties": [
@@ -993,9 +1036,9 @@
           "value": "deep-scan,sbom:sbom/backend-image.cdx.json"
         }
       ],
-      "purl": "pkg:pypi/certifi@2026.4.22",
+      "purl": "pkg:pypi/certifi@2026.11.20",
       "type": "library",
-      "version": "2026.4.22"
+      "version": "2026.11.20"
     },
     {
       "bom-ref": "pkg:pypi/httpcore@1.0.9",
@@ -1015,7 +1058,7 @@
       "version": "1.0.9"
     },
     {
-      "bom-ref": "pkg:pypi/httpx@0.28.1",
+      "bom-ref": "pkg:pypi/httpx@0.29.0",
       "name": "httpx",
       "properties": [
         {
@@ -1027,12 +1070,29 @@
           "value": "deep-scan"
         }
       ],
-      "purl": "pkg:pypi/httpx@0.28.1",
+      "purl": "pkg:pypi/httpx@0.29.0",
       "type": "library",
-      "version": "0.28.1"
+      "version": "0.29.0"
     },
     {
-      "bom-ref": "pkg:pypi/starlette@1.0.0",
+      "bom-ref": "pkg:pypi/pytest@9.2.0",
+      "name": "pytest",
+      "properties": [
+        {
+          "name": "cbom:crypto-category",
+          "value": "uses-cryptography"
+        },
+        {
+          "name": "cbom:sources",
+          "value": "deep-scan"
+        }
+      ],
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "type": "library",
+      "version": "9.2.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
       "name": "starlette",
       "properties": [
         {
@@ -1044,12 +1104,12 @@
           "value": "deep-scan"
         }
       ],
-      "purl": "pkg:pypi/starlette@1.0.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
       "type": "library",
-      "version": "1.0.0"
+      "version": "1.10.0"
     },
     {
-      "bom-ref": "pkg:pypi/uvicorn@0.46.0",
+      "bom-ref": "pkg:pypi/uvicorn@0.55.0",
       "name": "uvicorn",
       "properties": [
         {
@@ -1061,12 +1121,12 @@
           "value": "deep-scan"
         }
       ],
-      "purl": "pkg:pypi/uvicorn@0.46.0",
+      "purl": "pkg:pypi/uvicorn@0.55.0",
       "type": "library",
-      "version": "0.46.0"
+      "version": "0.55.0"
     },
     {
-      "bom-ref": "pkg:pypi/uvloop@0.22.1",
+      "bom-ref": "pkg:pypi/uvloop@0.23.0",
       "name": "uvloop",
       "properties": [
         {
@@ -1078,12 +1138,12 @@
           "value": "deep-scan"
         }
       ],
-      "purl": "pkg:pypi/uvloop@0.22.1",
+      "purl": "pkg:pypi/uvloop@0.23.0",
       "type": "library",
-      "version": "0.22.1"
+      "version": "0.23.0"
     },
     {
-      "bom-ref": "pkg:pypi/websockets@16.0",
+      "bom-ref": "pkg:pypi/websockets@17.4",
       "name": "websockets",
       "properties": [
         {
@@ -1095,9 +1155,9 @@
           "value": "deep-scan"
         }
       ],
-      "purl": "pkg:pypi/websockets@16.0",
+      "purl": "pkg:pypi/websockets@17.4",
       "type": "library",
-      "version": "16.0"
+      "version": "17.4"
     }
   ],
   "dependencies": [
@@ -1129,14 +1189,15 @@
         "pkg:npm/prettier@3.10.1",
         "pkg:npm/rolldown@1.3.4",
         "pkg:npm/vite@8.4.0",
-        "pkg:pypi/anyio@4.13.0",
-        "pkg:pypi/certifi@2026.4.22",
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/certifi@2026.11.20",
         "pkg:pypi/httpcore@1.0.9",
-        "pkg:pypi/httpx@0.28.1",
-        "pkg:pypi/starlette@1.0.0",
-        "pkg:pypi/uvicorn@0.46.0",
-        "pkg:pypi/uvloop@0.22.1",
-        "pkg:pypi/websockets@16.0"
+        "pkg:pypi/httpx@0.29.0",
+        "pkg:pypi/pytest@9.2.0",
+        "pkg:pypi/starlette@1.10.0",
+        "pkg:pypi/uvicorn@0.55.0",
+        "pkg:pypi/uvloop@0.23.0",
+        "pkg:pypi/websockets@17.4"
       ],
       "ref": "root"
     },
@@ -1252,13 +1313,13 @@
       "dependsOn": [
         "crypto/protocol/tls"
       ],
-      "ref": "pkg:pypi/anyio@4.13.0"
+      "ref": "pkg:pypi/anyio@4.16.0"
     },
     {
       "dependsOn": [
         "crypto/certificate/backend-venv-lib-python3-12-site-packages-certifi-cacert-pem"
       ],
-      "ref": "pkg:pypi/certifi@2026.4.22"
+      "ref": "pkg:pypi/certifi@2026.11.20"
     },
     {
       "dependsOn": [
@@ -1272,25 +1333,31 @@
         "crypto/algorithm/sha-1",
         "crypto/protocol/tls"
       ],
-      "ref": "pkg:pypi/httpx@0.28.1"
+      "ref": "pkg:pypi/httpx@0.29.0"
+    },
+    {
+      "dependsOn": [
+        "crypto/algorithm/sha-256"
+      ],
+      "ref": "pkg:pypi/pytest@9.2.0"
     },
     {
       "dependsOn": [
         "crypto/algorithm/md5"
       ],
-      "ref": "pkg:pypi/starlette@1.0.0"
+      "ref": "pkg:pypi/starlette@1.10.0"
     },
     {
       "dependsOn": [
         "crypto/protocol/tls"
       ],
-      "ref": "pkg:pypi/uvicorn@0.46.0"
+      "ref": "pkg:pypi/uvicorn@0.55.0"
     },
     {
       "dependsOn": [
         "crypto/protocol/tls"
       ],
-      "ref": "pkg:pypi/uvloop@0.22.1"
+      "ref": "pkg:pypi/uvloop@0.23.0"
     },
     {
       "dependsOn": [
@@ -1298,7 +1365,7 @@
         "crypto/algorithm/sha-1",
         "crypto/protocol/tls"
       ],
-      "ref": "pkg:pypi/websockets@16.0"
+      "ref": "pkg:pypi/websockets@17.4"
     },
     {
       "dependsOn": [],
@@ -1315,6 +1382,10 @@
     {
       "dependsOn": [],
       "ref": "crypto/algorithm/sha-1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "crypto/algorithm/sha-256"
     },
     {
       "dependsOn": [],
@@ -1352,7 +1423,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:a93a2ad8-0314-55e3-bd52-b1d865898e9b",
+  "serialNumber": "urn:uuid:fe42ace3-1dd5-581f-998e-ec276d2bfcf1",
   "specVersion": "1.6",
   "version": 1
 }
