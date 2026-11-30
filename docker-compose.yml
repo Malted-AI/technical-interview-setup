@@ -4,10 +4,21 @@ services:
     ports:
       - "8000:8000"
     volumes:
+      # Source is bind-mounted for live reload; the venv lives in /opt/venv
+      # inside the image, so rebuilding picks up new dependencies.
       - ./backend:/app
-      - backend_venv:/app/.venv
     environment:
       DATABASE_PATH: /app/db.sqlite3
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
 
   frontend:
     build: ./client
@@ -15,12 +26,11 @@ services:
       - "4173:4173"
     volumes:
       - ./client:/app
-      - frontend_node_modules:/app/node_modules
+      # Anonymous volume: keeps the image's node_modules visible over the bind
+      # mount. Recreated by `docker compose up --build -V` / `down -v`.
+      - /app/node_modules
     environment:
       VITE_API_URL: http://backend:8000
     depends_on:
-      - backend
-
-volumes:
-  backend_venv:
-  frontend_node_modules:
+      backend:
+        condition: service_healthy
