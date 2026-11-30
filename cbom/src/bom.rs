@@ -54,10 +54,20 @@ pub struct Inventory {
 
 impl Inventory {
     pub fn build(
-        findings: Vec<Finding>,
+        mut findings: Vec<Finding>,
         sbom_libs: Vec<CryptoLibrary>,
         max_occurrences: usize,
     ) -> Self {
+        // Directory walk order differs between platforms; sort so the capped
+        // occurrence list (and thus the document) is identical everywhere.
+        findings.sort_by(|a, b| {
+            (!a.owner.is_first_party(), &a.location, a.line, &a.rule).cmp(&(
+                !b.owner.is_first_party(),
+                &b.location,
+                b.line,
+                &b.rule,
+            ))
+        });
         let mut inv = Inventory::default();
 
         for lib in sbom_libs {
