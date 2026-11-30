@@ -4,7 +4,7 @@ Welcome, and thanks for taking the time to interview with us! 👋
 
 This repository is your starting point for the Malted AI technical interview. Before the session begins, the only goal is to get everything running correctly — the status page at [http://localhost:4173](http://localhost:4173) will confirm that your environment is set up as expected.
 
-When the interview starts, your interviewer will send you an `interview.patch` file. Drop it in the root of this repository and run `bash apply_patch.sh` — this will reset the repo to a clean state and apply the task. After that, re-run the setup steps from the [Setup](#setup) section below (rebuild, re-seed, and bring Docker Compose back up). Your interviewer will walk you through this step at the time.
+When the interview starts, your interviewer will send you an `interview.patch` file. Drop it in the root of this repository and run `bash apply_patch.sh` — this will reset the repo to a clean state and apply the task. After that, re-run the setup steps from the [Setup](#setup) section below (rebuild, re-seed, and bring Docker Compose back up) — the script prints the exact commands. Your interviewer will walk you through this step at the time.
 
 > **Windows users:** run `bash apply_patch.sh` from **Git Bash** (included with Git for Windows) rather than Command Prompt or PowerShell.
 
@@ -27,7 +27,7 @@ When the interview starts, your interviewer will send you an `interview.patch` f
 - Git
 - Docker and Docker Compose
 - Python 3.11+ and uv (for local development)
-- Node.js 22+ and npm (for local development)
+- Node.js 22.12+ and npm (for local development)
 
 You can verify that `bash` and `git` are available by running:
 
@@ -55,6 +55,8 @@ Visit [http://localhost:8000/api/health](http://localhost:8000/api/health) — s
 ```bash
 docker compose down
 ```
+
+If a new dependency doesn't seem to be picked up after a rebuild, recreate the containers and their volumes with `docker compose up --build -V`.
 
 To fully reset (wipe the database and clear cached volumes):
 
@@ -100,6 +102,13 @@ SELECT * FROM records;
 
 ```bash
 docker compose run --rm backend pytest
+```
+
+Lint and type checks:
+
+```bash
+docker compose run --rm backend ruff check .
+docker compose run --rm frontend npm run typecheck
 ```
 
 ## Local development (without Docker)
