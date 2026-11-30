@@ -1,0 +1,7 @@
+# Paths the cbom scanner skips in the first-party scan (gitignore syntax).
+# Rule definitions and intentionally-weak test fixtures would otherwise match.
+cbom/rules/
+cbom/tests/
+cbom/src/
+# Generated inventories
+sbom/
