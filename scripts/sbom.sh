@@ -17,6 +17,8 @@ SYFT_IMAGE="anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd0
 # not depend on the machine generating them (e.g. arm64 Macs).
 PLATFORM="${SBOM_PLATFORM:-linux/amd64}"
 CYCLONEDX_PY="cyclonedx-bom==9.0.0"
+# npm's SBOM output differs between npm majors; pin it for stable output.
+NPM_VERSION="11.21.3"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
@@ -30,13 +32,14 @@ normalise() {
     | (.. | objects | select(has("properties")) | .properties) |=
         map(select(.name | test("layerID|imageID|manifest-digest|:digest$") | not))
     | if .metadata.component.type == "container"
-      then .metadata.component |= (del(.version) | del(.hashes)) else . end
+      then .metadata.component |= (del(.version) | del(.hashes) | ."bom-ref" = "image")
+      else . end
   ' "$file" > "$file.tmp"
   mv "$file.tmp" "$file"
 }
 
 echo "==> client (npm lockfile)"
-(cd client && npm sbom --sbom-format cyclonedx --sbom-type application --package-lock-only) \
+(cd client && npx --yes "npm@$NPM_VERSION" sbom --sbom-format cyclonedx --sbom-type application --package-lock-only) \
   > "$OUT/client.cdx.json"
 normalise "$OUT/client.cdx.json"
 
