@@ -1,4 +1,4 @@
-from app.routes.status import EXPECTED_RECORD_COUNT
+from app.db import EXPECTED_RECORD_COUNT
 
 
 def test_status_empty_db(client):
@@ -25,3 +25,11 @@ def test_status_seeded_db(client, db):
     assert data["db"] == "connected"
     assert data["record_count"] == EXPECTED_RECORD_COUNT
     assert data["seeded"] is True
+
+
+def test_status_error_is_reported(client, db):
+    db.execute("DROP TABLE records")
+
+    data = client.get("/api/status").json()
+    assert data["db"] == "error"
+    assert data["seeded"] is False
