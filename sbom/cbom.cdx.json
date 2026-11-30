@@ -15,6 +15,16 @@
       "evidence": {
         "occurrences": [
           {
+            "additionalContext": "dependency httpx@0.29.0; rule py-csprng",
+            "line": 307,
+            "location": "backend/.venv/lib/python3.12/site-packages/httpx/_auth.py"
+          },
+          {
+            "additionalContext": "dependency httpx@0.29.0; rule py-csprng",
+            "line": 236,
+            "location": "backend/.venv/lib/python3.12/site-packages/httpx/_multipart.py"
+          },
+          {
             "additionalContext": "dependency websockets@17.4; rule py-csprng",
             "line": 381,
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/frames.py"
@@ -25,24 +35,19 @@
             "location": "backend/.venv/lib/python3.12/site-packages/websockets/utils.py"
           },
           {
-            "additionalContext": "dependency httpx@0.29.0; rule py-csprng",
-            "line": 236,
-            "location": "backend/.venv/lib/python3.12/site-packages/httpx/_multipart.py"
-          },
-          {
-            "additionalContext": "dependency httpx@0.29.0; rule py-csprng",
-            "line": 307,
-            "location": "backend/.venv/lib/python3.12/site-packages/httpx/_auth.py"
+            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
+            "line": 1,
+            "location": "client/node_modules/nanoid/async/index.browser.cjs"
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 4,
-            "location": "client/node_modules/nanoid/index.browser.js"
+            "line": 14,
+            "location": "client/node_modules/nanoid/async/index.browser.cjs"
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 31,
-            "location": "client/node_modules/nanoid/index.browser.js"
+            "line": 26,
+            "location": "client/node_modules/nanoid/async/index.browser.cjs"
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
@@ -58,26 +63,6 @@
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
             "line": 26,
             "location": "client/node_modules/nanoid/async/index.browser.js"
-          },
-          {
-            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 7,
-            "location": "client/node_modules/nanoid/async/index.js"
-          },
-          {
-            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 1,
-            "location": "client/node_modules/nanoid/async/index.browser.cjs"
-          },
-          {
-            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 14,
-            "location": "client/node_modules/nanoid/async/index.browser.cjs"
-          },
-          {
-            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 26,
-            "location": "client/node_modules/nanoid/async/index.browser.cjs"
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
@@ -86,13 +71,8 @@
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 13,
-            "location": "client/node_modules/nanoid/index.js"
-          },
-          {
-            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
-            "line": 16,
-            "location": "client/node_modules/nanoid/index.js"
+            "line": 7,
+            "location": "client/node_modules/nanoid/async/index.js"
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
@@ -106,6 +86,16 @@
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
+            "line": 4,
+            "location": "client/node_modules/nanoid/index.browser.js"
+          },
+          {
+            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
+            "line": 31,
+            "location": "client/node_modules/nanoid/index.browser.js"
+          },
+          {
+            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
             "line": 13,
             "location": "client/node_modules/nanoid/index.cjs"
           },
@@ -113,6 +103,16 @@
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
             "line": 16,
             "location": "client/node_modules/nanoid/index.cjs"
+          },
+          {
+            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
+            "line": 13,
+            "location": "client/node_modules/nanoid/index.js"
+          },
+          {
+            "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
+            "line": 16,
+            "location": "client/node_modules/nanoid/index.js"
           },
           {
             "additionalContext": "dependency nanoid@3.3.20; rule js-csprng",
@@ -267,14 +267,14 @@
       "evidence": {
         "occurrences": [
           {
-            "additionalContext": "dependency websockets@17.4; rule py-hashlib",
-            "line": 35,
-            "location": "backend/.venv/lib/python3.12/site-packages/websockets/utils.py"
-          },
-          {
             "additionalContext": "dependency httpx@0.29.0; rule py-hashlib",
             "line": 309,
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_auth.py"
+          },
+          {
+            "additionalContext": "dependency websockets@17.4; rule py-hashlib",
+            "line": 35,
+            "location": "backend/.venv/lib/python3.12/site-packages/websockets/utils.py"
           },
           {
             "additionalContext": "dependency prettier@3.10.1; rule js-create-hash",
@@ -427,26 +427,6 @@
             "location": "cbom/deny.toml"
           },
           {
-            "additionalContext": "dependency httpcore@1.0.9; rule py-ssl-context",
-            "line": 7,
-            "location": "backend/.venv/lib/python3.12/site-packages/httpcore/_ssl.py"
-          },
-          {
-            "additionalContext": "dependency websockets@17.4; rule py-ssl-context",
-            "line": 674,
-            "location": "backend/.venv/lib/python3.12/site-packages/websockets/sync/server.py"
-          },
-          {
-            "additionalContext": "dependency websockets@17.4; rule py-ssl-context",
-            "line": 367,
-            "location": "backend/.venv/lib/python3.12/site-packages/websockets/sync/client.py"
-          },
-          {
-            "additionalContext": "dependency websockets@17.4; rule py-ssl-context",
-            "line": 1019,
-            "location": "backend/.venv/lib/python3.12/site-packages/websockets/sync/client.py"
-          },
-          {
             "additionalContext": "dependency anyio@4.16.0; rule py-ssl-context",
             "line": 136,
             "location": "backend/.venv/lib/python3.12/site-packages/anyio/streams/tls.py"
@@ -455,6 +435,11 @@
             "additionalContext": "dependency anyio@4.16.0; rule py-ssl-context",
             "line": 427,
             "location": "backend/.venv/lib/python3.12/site-packages/anyio/streams/tls.py"
+          },
+          {
+            "additionalContext": "dependency httpcore@1.0.9; rule py-ssl-context",
+            "line": 7,
+            "location": "backend/.venv/lib/python3.12/site-packages/httpcore/_ssl.py"
           },
           {
             "additionalContext": "dependency httpx@0.29.0; rule py-ssl-context",
@@ -497,26 +482,6 @@
             "location": "backend/.venv/lib/python3.12/site-packages/httpx/_config.py"
           },
           {
-            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
-            "line": 273,
-            "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
-          },
-          {
-            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
-            "line": 275,
-            "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
-          },
-          {
-            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
-            "line": 277,
-            "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
-          },
-          {
-            "additionalContext": "dependency uvloop@0.23.0; rule py-ssl-context",
-            "line": 283,
-            "location": "backend/.venv/lib/python3.12/site-packages/uvloop/_testbase.py"
-          },
-          {
             "additionalContext": "dependency uvicorn@0.55.0; rule py-ssl-context",
             "line": 129,
             "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
@@ -534,6 +499,41 @@
           {
             "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
             "line": 287,
+            "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
+          },
+          {
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 287,
+            "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
+          },
+          {
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 288,
+            "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
+          },
+          {
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 288,
+            "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
+          },
+          {
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 380,
+            "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
+          },
+          {
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 380,
+            "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
+          },
+          {
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 459,
+            "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
+          },
+          {
+            "additionalContext": "dependency uvicorn@0.55.0; rule cfg-tls-files",
+            "line": 461,
             "location": "backend/.venv/lib/python3.12/site-packages/uvicorn/config.py"
           }
         ]
@@ -1423,7 +1423,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:fe42ace3-1dd5-581f-998e-ec276d2bfcf1",
+  "serialNumber": "urn:uuid:2cb79c76-54be-5bda-a686-2368f4ad05d2",
   "specVersion": "1.6",
   "version": 1
 }

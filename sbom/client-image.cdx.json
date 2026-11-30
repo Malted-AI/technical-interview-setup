@@ -19781,7 +19781,7 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "fcb8ad63768f8791",
+      "bom-ref": "image",
       "name": "sbom/technical-interview-setup-client",
       "type": "container"
     },

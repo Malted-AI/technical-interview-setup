@@ -44324,7 +44324,7 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "a90744048f2138f4",
+      "bom-ref": "image",
       "name": "sbom/technical-interview-setup-backend",
       "type": "container"
     },
