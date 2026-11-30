@@ -12,7 +12,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 OUT="$ROOT/sbom"
-SYFT_IMAGE="anchore/syft:v1.57.2"
+SYFT_IMAGE="anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a"
 # Image SBOMs describe what CI/candidates run; pin the platform so results do
 # not depend on the machine generating them (e.g. arm64 Macs).
 PLATFORM="${SBOM_PLATFORM:-linux/amd64}"
